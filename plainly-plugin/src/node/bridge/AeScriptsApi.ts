@@ -2,6 +2,7 @@ import { isEmpty } from '@src/ui/utils';
 import type {
   AnyProjectIssue,
   InstalledFontData,
+  NameIssues,
   ProjectData,
   ProjectInfo,
   ProjectIssueType,
@@ -241,6 +242,21 @@ class AeScriptsApiClass {
       return JSON.parse(result);
     } catch {
       throw new Error('Failed to parse validation results.');
+    }
+  }
+
+  /**
+   * Checks project item and layer names for characters that break analysis on Plainly.
+   * @returns An array of name issues, or an empty array if no issues found
+   */
+  async validateProjectNames(): Promise<NameIssues[]> {
+    const result = await evalScriptAsync('validateProjectNames()');
+    if (!result) return [];
+
+    try {
+      return JSON.parse(result);
+    } catch {
+      throw new Error('Failed to parse name validation results.');
     }
   }
 

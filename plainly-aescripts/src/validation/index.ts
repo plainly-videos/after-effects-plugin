@@ -2,12 +2,14 @@ import type { AnyProjectIssue } from 'plainly-types';
 import { getAllComps } from '../utils';
 import { fixUnsupported3DRendererIssue, validateComps } from './compValidators';
 import { validateFiles } from './fileValidators';
+import { validateNames } from './nameValidators';
 import { validateTextLayers } from './textValidators';
 
 enum ProjectIssueType {
   AllCaps = 'AllCaps',
   Unsupported3DRenderer = 'Unsupported3DRenderer',
   FileProblem = 'FileProblem',
+  InvalidCharacters = 'InvalidCharacters',
 }
 
 function validateProject(): string {
@@ -16,11 +18,13 @@ function validateProject(): string {
   const textIssues = validateTextLayers(comps);
   const compIssues = validateComps(comps);
   const fileIssues = validateFiles();
+  const nameIssues = validateNames();
 
   const issues: AnyProjectIssue[] = [
     ...textIssues,
     ...compIssues,
     ...fileIssues,
+    ...nameIssues,
   ];
 
   return JSON.stringify(issues);

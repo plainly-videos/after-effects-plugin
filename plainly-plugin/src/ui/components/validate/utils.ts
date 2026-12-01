@@ -2,6 +2,7 @@ import type {
   AnyProjectIssue,
   CompIssues,
   FileIssues,
+  NameIssues,
   TextLayerIssues,
 } from 'plainly-types';
 import { ProjectIssueType } from '.';
@@ -18,4 +19,8 @@ function isFileIssue(issue: AnyProjectIssue): issue is FileIssues {
   return issue.type === ProjectIssueType.FileProblem;
 }
 
-export { isTextLayerIssue, isCompIssue, isFileIssue };
+function isNameIssue(issue: AnyProjectIssue): issue is NameIssues {
+  return issue.type === ProjectIssueType.InvalidCharacters;
+}
+
+export { isTextLayerIssue, isCompIssue, isFileIssue, isNameIssue };

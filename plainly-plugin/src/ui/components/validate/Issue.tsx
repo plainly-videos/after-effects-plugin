@@ -149,6 +149,13 @@ function IssueItem({ issue }: { issue: AnyProjectIssue }) {
           onClick={() => onIssueClick(issue.fileId, 'file')}
         />
       );
+    case ProjectIssueType.InvalidCharacters:
+      return (
+        <IssueItemContent
+          label={`${issue.targetName} (${issue.characters.join(' ')})`}
+          onClick={() => onIssueClick(issue.targetId, issue.target)}
+        />
+      );
     default:
       return null;
   }

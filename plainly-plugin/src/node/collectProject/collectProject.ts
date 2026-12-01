@@ -7,7 +7,12 @@ import { isWindows, TMP_DIR } from '../constants';
 import { exists, finalizePath, renameIfExists, zipItems } from '../utils';
 import { copyFonts } from './copyFonts';
 import { copyFootage } from './copyFootage';
-import { resolveFootageFolders, validateFonts, validateFootage } from './utils';
+import {
+  resolveFootageFolders,
+  validateFonts,
+  validateFootage,
+  validateNames,
+} from './utils';
 
 /**
  * Opens a file dialog for the user to select a folder.
@@ -69,6 +74,9 @@ async function makeProjectZip(targetPath: string): Promise<string> {
 
   const aepFileDir = path.dirname(aepFilePath);
   const aepFileName = path.basename(aepFilePath, '.aep');
+
+  // Fail early, before anything is collected, on names Plainly can't analyze
+  await validateNames();
 
   // 1. Collect project data
   const projectInfo = await AeScriptsApi.collectFiles();

@@ -11,10 +11,16 @@ import { Description, PageHeading } from '../typography';
 import {
   AllCapsIssueView,
   FilesUnsupportedIssueView,
+  InvalidCharactersIssueView,
   ProjectIssueType,
   UnsupportedRendererIssueView,
 } from '.';
-import { isCompIssue, isFileIssue, isTextLayerIssue } from './utils';
+import {
+  isCompIssue,
+  isFileIssue,
+  isNameIssue,
+  isTextLayerIssue,
+} from './utils';
 
 export function Validations() {
   const { contextReady, projectIssues, validateProject, aeVersion } =
@@ -38,6 +44,7 @@ export function Validations() {
   const textLayersIssues = projectIssues?.filter(isTextLayerIssue);
   const compsIssues = projectIssues?.filter(isCompIssue);
   const filesIssues = projectIssues?.filter(isFileIssue);
+  const nameIssues = projectIssues?.filter(isNameIssue);
   const totalCount = projectIssues?.length ?? undefined;
 
   const handleTestForIssues = useCallback(
@@ -168,6 +175,15 @@ export function Validations() {
               issues={fileProblems}
               isOpen={currentIssueType === ProjectIssueType.FileProblem}
               onExpandClick={() => onExpandClick(ProjectIssueType.FileProblem)}
+            />
+          )}
+          {!isEmpty(nameIssues) && (
+            <InvalidCharactersIssueView
+              issues={nameIssues}
+              isOpen={currentIssueType === ProjectIssueType.InvalidCharacters}
+              onExpandClick={() =>
+                onExpandClick(ProjectIssueType.InvalidCharacters)
+              }
             />
           )}
         </div>

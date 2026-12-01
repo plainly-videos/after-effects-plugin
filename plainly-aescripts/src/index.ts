@@ -18,6 +18,7 @@ import {
 } from './utils';
 import { fixAllIssues, validateProject } from './validation';
 import { fixUnsupported3DRendererIssues } from './validation/compValidators';
+import { validateProjectNames } from './validation/nameValidators';
 
 const collectFunctions = {
   collectFiles,
@@ -44,6 +45,7 @@ const utilsFunctions = {
 
 const validateFunctions = {
   validateProject,
+  validateProjectNames,
   fixAllIssues,
   fixUnsupported3DRendererIssues,
 };
