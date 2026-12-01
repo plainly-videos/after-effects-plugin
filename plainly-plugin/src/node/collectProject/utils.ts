@@ -129,9 +129,8 @@ async function validateNames() {
   // Throw in case of names that would make the analysis fail on Plainly
   const issues = await AeScriptsApi.validateProjectNames();
   if (issues.length > 0) {
-    const names = issues.map((issue) => issue.targetName);
     throw new Error(
-      `Some compositions, layers or project items have names containing unsupported characters (' " \` \\):\n${names.join(', ')}. Please rename them and try again. You can find them all in the Validate tab.`,
+      `Some compositions, layers or project items have names containing unsupported characters (' " \` \\). Check the Validate tab to find them, rename them and try again.`,
     );
   }
 }
