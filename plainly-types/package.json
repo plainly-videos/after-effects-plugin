@@ -9,6 +9,7 @@
   "scripts": {
     "clean": "rimraf dist",
     "build": "yarn clean && tsc --outDir dist",
+    "build-test": "yarn build",
     "dev": "tsc --watch --outDir dist"
   },
   "devDependencies": {
